@@ -30,18 +30,18 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "MaestroKitParamount",
-            url: "https://github.com/lessthan3/MaestroKit-Paramount.swift/releases/download/1.15.0/MaestroKitParamount.xcframework.zip",
-            checksum: "ccb62b2121dd2cab7c4d87c0b0f6a0ec55212132fbf13fec69b14e7bd09eebae"
+            url: "https://github.com/lessthan3/MaestroKit-Paramount.swift/releases/download/1.15.1/MaestroKitParamount.xcframework.zip",
+            checksum: "90838499acfb3488f8acaf72baf083e32d7e9d5955c4b8a1790414b198c3665d"
         ),
         .binaryTarget(
             name: "MaestroCore",
-            url: "https://github.com/lessthan3/MaestroKit-Paramount.swift/releases/download/1.15.0/MaestroCore.xcframework.zip",
-            checksum: "2f4d2d155c614f2c9ed81a6aa1e67ff1208e1907d7c00b87116a0764d5d3734c"
+            url: "https://github.com/lessthan3/MaestroKit-Paramount.swift/releases/download/1.15.1/MaestroCore.xcframework.zip",
+            checksum: "0aaebf071ea160da5b17c93fc7c8ea654785e80bba3f6e2a6442ed6c5efbbcc1"
         ),
         .binaryTarget(
             name: "paramountKit",
-            url: "https://github.com/lessthan3/MaestroKit.android/releases/download/paramountKit-4.0.42.632/paramountKit-4.0.42.632.zip",
-            checksum: "4c28ddc6a0e3d46f105debac63a2257b6d28f90b3405dcf0d742932eba402e01"
+            url: "https://github.com/lessthan3/MaestroKit.android/releases/download/paramountKit-4.0.42.657/paramountKit-4.0.42.657.zip",
+            checksum: "cdfc9dc3ed858c11a2e8b79d521527a2cfc023979be1f80a342d12b24aa0c77f"
         ),
         // Internal link shim (source target): pulls the dynamic Sentry framework
         // into the product so MaestroCore's telemetry resolves at runtime. Its

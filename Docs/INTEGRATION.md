@@ -537,7 +537,7 @@ The event is **opaque** beyond `id`. Pass it to `MaestroOverlay` and let the SDK
 
 ## 11. Analytics
 
-The SDK doesn't send analytics itself. Every action and impression comes through the delegate:
+Apart from the stats tracking pixel below, the SDK doesn't send analytics itself. Every action and impression comes through the delegate:
 
 ```swift
 func trackAction(analytics: [String: String])      // fired on user actions
@@ -552,6 +552,17 @@ The SDK stamps two kinds of context on every event for you:
 
 - **Screen orientation** (`screenOrientation`) — reported by the panel automatically.
 - **Second screen** (`secondScreenEnabled`, `playerSessionId`) — from the last `setSecondScreenState(state:)` call. Pass `ParamountSecondScreenState(enabled: true, playerSessionId: …)` when a second screen is active and `nil` when it isn't.
+
+### Stats tracking pixel
+
+The Stats tab sends Paramount's Google Ad Manager tracking pixel by itself. It isn't routed through the delegate. Each time the panel opens on Stats, the SDK sends two HTTP GET requests to `securepubads.g.doubleclick.net`:
+
+- **Top**: when stats first appear. An empty or loading state doesn't count.
+- **Bottom**: when the last stats section scrolls on screen.
+
+Each fires at most once per open. Both fire again after the panel is hidden or the viewer switches away from Stats and back. Stats refreshes, fight and carousel changes, and rotation don't fire them again, even if your layout recreates `MaestroPanel`.
+
+Each request carries a viewer id and the epoch time. The viewer id is the install id the SDK's KMP core provides (`NativeParamountSDK.shared.installId`). The SDK stores nothing of its own for it, and sends no request until that id exists. If your app restricts outbound hosts or lists them in privacy disclosures, include this one.
 
 ---
 
